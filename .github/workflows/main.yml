@@ -26,7 +26,7 @@ jobs:
         run: pnpm install
 
       - name: Format code
-        run: pnpm oxfmt
+        run: pnpm exec oxfmt --write src/utils/score.ts
 
       - name: Build Tauri app
         run: pnpm tauri build
