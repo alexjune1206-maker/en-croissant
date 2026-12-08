@@ -26,10 +26,10 @@ jobs:
         run: pnpm install
 
       - name: Format code
-        run: pnpm exec oxfmt --write src/utils/score.ts
+        run: pnpm exec oxfmt src/utils/score.ts
 
       - name: Build Tauri app
-        run: pnpm tauri build
+        run: pnpm exec vite build && pnpm exec tauri build --no-build-frontend
 
       - name: Upload Windows Installer
         uses: actions/upload-artifact@v4
