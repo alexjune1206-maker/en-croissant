@@ -84,6 +84,20 @@ export function getAnnotation(
     const { prevCP, nextCP } = normalizeScores(prev || { type: "cp", value: 0 }, next, color);
     const winChanceDiff = getWinChance(prevCP) - getWinChance(nextCP);
 
+    // Brilliant (!!) - Chess.com style:
+    // 1. real sacrifice
+    // 2. best or near-best move (winChanceDiff <= 5)
+    // 3. position not lost after the move (nextCP > -150)
+    // 4. player wasn't already overwhelmingly winning (prevCP < 600)
+    if (
+        is_sacrifice &&
+        winChanceDiff <= 5 &&
+        nextCP > -150 &&
+        prevCP < 600
+    ) {
+        return "!!";
+    }
+
     if (winChanceDiff > 20) {
         return "??";
     }
@@ -105,9 +119,6 @@ export function getAnnotation(
                 prevMoves[0].score.value,
                 color,
             );
-            if (is_sacrifice) {
-                return "!!";
-            }
             if (getWinChance(scores.nextCP) - getWinChance(scores.prevCP) > 5) {
                 return "!";
             }
